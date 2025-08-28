@@ -1,0 +1,41 @@
+<div class="container py-4">
+  <h1 class="mb-4">Live Chat</h1>
+
+  <form (submit)="$event.preventDefault(); send();" class="row g-2">
+    <div class="col-12 col-md-3">
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Your name (optional)"
+        [(ngModel)]="name"
+        name="name"
+      />
+    </div>
+    <div class="col-12 col-md-7">
+      <input
+        class="form-control"
+        type="text"
+        placeholder="Type a message…"
+        [(ngModel)]="text"
+        name="text"
+      />
+    </div>
+    <div class="col-12 col-md-2 d-grid">
+      <button class="btn btn-primary" type="submit">Send</button>
+    </div>
+  </form>
+
+  <div id="chatBox" class="mt-4 border rounded p-3" style="height: 50vh; overflow-y: auto;">
+    <ul class="list-unstyled mb-0">
+      <li *ngFor="let m of messages" class="mb-2">
+        <div class="p-2 rounded bg-light">
+          <div class="small text-muted">
+            <strong>{{ m.user || 'Anonymous' }}</strong>
+            · {{ m.when | date:'shortTime' }}
+          </div>
+          <div>{{ m.text }}</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
